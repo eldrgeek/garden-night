@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden night: Celtics vs Knicks</title>
+<meta name="claude:search" content="An animated gift reveal for four basketball tickets: a dark arena, sweeping spotlights and a public-address style starting lineup introduction, ending in a ticket and a countdown to tip-off. A second view is a printable ticket-style gift card with a QR code. Like a jumbotron intro or a sports-themed greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--green:#007a33;--deep:#03170c;--gold:#c9a24a;--cream:#f4ecd8;--ink:#f4ecd8;--orange:#f26a1b;--blue:#1d5fbf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- arena (reveal) ---------- */
+#arena{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(120% 70% at 50% 0%,#0d3a22 0%,var(--deep) 60%)}
+.floor{position:absolute;inset:auto -20% -8% -20%;height:46%;transform:perspective(700px) rotateX(58deg);transform-origin:50% 100%;
+  background:
+   repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 64px),
+   repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 64px),
+   conic-gradient(from 0deg,#b98149 0 25%,#9c6a3a 0 50%,#b98149 0 75%,#9c6a3a 0) 0 0/128px 128px;
+  opacity:.55;filter:brightness(.55)}
+.floor::after{content:"";position:absolute;left:50%;top:30%;width:300px;height:300px;margin-left:-150px;border:4px solid rgba(255,255,255,.5);border-radius:50%}
+.beam{position:absolute;top:-10%;width:34vmax;height:130%;left:50%;margin-left:-17vmax;
+  background:linear-gradient(180deg,rgba(255,250,220,.55),rgba(255,250,220,0) 85%);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:0;mix-blend-mode:screen}
+.go .beam{opacity:1;animation:sweep 6s ease-in-out infinite alternate}
+.go .beam.b2{animation-delay:-3s;animation-duration:7s}
+@keyframes sweep{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+
+.stage{position:relative;z-index:2;width:min(1100px,100%);padding:24px 18px 60px;text-align:center}
+#start{display:grid;gap:22px;justify-items:center}
+.pre{font:700 clamp(15px,2.4vw,20px)/1.2 "Barlow Condensed",sans-serif;color:var(--gold);letter-spacing:.06em}
+h1{font:400 clamp(44px,9vw,104px)/.95 Anton,Impact,sans-serif;margin:0;color:var(--cream);text-transform:uppercase}
+h1 span{color:var(--green);-webkit-text-stroke:2px var(--cream)}
+.vs{display:flex;gap:14px;align-items:center;justify-content:center;font:700 22px "Barlow Condensed";color:var(--cream)}
+.vs b{padding:4px 14px;border-radius:4px}
+.vs .c{background:var(--green)}.vs .k{background:var(--blue);box-shadow:inset 0 -4px 0 var(--orange)}
+#tip{background:var(--cream);color:var(--deep);border:0;border-radius:999px;padding:16px 34px;font:400 26px Anton,sans-serif;letter-spacing:.03em;
+  box-shadow:0 0 0 6px rgba(201,162,74,.35),0 12px 40px rgba(0,0,0,.5);min-height:56px}
+#tip:hover{transform:scale(1.04)}
+.hint{font-size:14px;opacity:.7}
+
+/* announcer line */
+#pa{font:400 clamp(30px,6vw,64px)/1.05 Anton,sans-serif;text-transform:uppercase;min-height:2.2em;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;max-width:16ch}
+#pa.flash{animation:flash .5s ease-out}
+@keyframes flash{from{opacity:0;transform:scale(1.3);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* jerseys */
+#lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px auto 0;max-width:960px}
+.p{opacity:0;transform:translateY(60px) scale(.8);transition:transform .7s cubic-bezier(.2,1.6,.4,1),opacity .4s}
+.p.in{opacity:1;transform:none}
+.p svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.p h3{margin:6px 0 0;font:400 clamp(20px,3vw,30px)/1 Anton,sans-serif;text-transform:uppercase;color:var(--cream)}
+.p small{display:block;font:500 clamp(13px,1.8vw,16px)/1.25 "Barlow Condensed",sans-serif;color:var(--gold);margin-top:4px}
+@media(max-width:620px){#lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ticket */
+#ticket{display:none;margin:28px auto 0;max-width:760px;background:var(--cream);color:var(--deep);border-radius:14px;position:relative;
+  grid-template-columns:minmax(0,1fr) 150px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+#ticket.in{display:grid;animation:rise .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(120px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+#ticket .main{padding:22px 24px;border-right:3px dashed rgba(3,23,12,.35)}
+#ticket .lab{font:700 13px "Barlow Condensed";color:var(--green);letter-spacing:.05em}
+#ticket .big{font:400 clamp(28px,5vw,42px)/1 Anton,sans-serif;text-transform:uppercase;margin:4px 0 10px}
+#ticket .row{display:flex;flex-wrap:wrap;gap:6px 22px;font:700 18px/1.2 "Barlow Condensed"}
+#ticket .stub{background:var(--green);color:var(--cream);display:grid;place-items:center;text-align:center;padding:12px;font:400 30px/1 Anton,sans-serif}
+#ticket .stub small{display:block;font:700 13px "Barlow Condensed";letter-spacing:.06em;margin-top:6px}
+@media(max-width:560px){#ticket{grid-template-columns:minmax(0,1fr)}#ticket .main{border-right:0;border-bottom:3px dashed rgba(3,23,12,.35)}}
+
+#clock{display:none;margin:24px auto 0;gap:10px;justify-content:center}
+#clock.in{display:flex}
+#clock div{background:#000;border:2px solid #333;border-radius:8px;padding:8px 12px;min-width:76px}
+#clock b{display:block;font:400 clamp(30px,5vw,46px)/1 "Anton",monospace;color:#ff3b2f;text-shadow:0 0 12px rgba(255,59,47,.7);font-variant-numeric:tabular-nums}
+#clock span{font:700 12px "Barlow Condensed";color:#bbb;letter-spacing:.06em}
+#again{display:none;margin:22px auto 0;background:transparent;color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:10px 22px;min-height:44px}
+#again.in{display:inline-block}
+.from{margin-top:18px;font:500 18px "Barlow Condensed";color:var(--gold)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+/* ---------- printable card ---------- */
+#card{display:none;min-height:100svh;padding:24px 16px;background:#2a2a2a;place-items:center}
+body.card #arena{display:none}
+body.card #card{display:grid}
+.sheet{width:7in;height:5in;max-width:100%;aspect-ratio:7/5;height:auto;background:var(--cream);color:var(--deep);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 1.9in;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.sheet .l{padding:.32in .34in;display:flex;flex-direction:column;gap:.08in;
+  background:
+   linear-gradient(90deg,rgba(244,236,216,.96),rgba(244,236,216,.88)),
+   conic-gradient(#d8b27f 0 25%,#c79c66 0 50%,#d8b27f 0 75%,#c79c66 0) 0 0/.5in .5in}
+.sheet .ad{font:700 13px "Barlow Condensed";letter-spacing:.08em;color:var(--green)}
+.sheet h2{margin:0;font:400 46px/.92 Anton,sans-serif;text-transform:uppercase}
+.sheet h2 em{font-style:normal;color:var(--green)}
+.sheet .teams{display:flex;gap:8px;align-items:center;font:700 17px "Barlow Condensed";flex-wrap:wrap}
+.sheet .teams b{padding:2px 10px;border-radius:3px;color:#fff}
+.sheet .shot{width:100%;height:auto;flex:1;min-height:0}
+.sheet .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin-top:auto}
+.sheet .names div{font:400 21px/1 Anton,sans-serif;text-transform:uppercase;border-top:2px solid var(--deep);padding-top:5px}
+.sheet .names small{display:block;font:500 12px/1.2 "Barlow Condensed";text-transform:none;color:#3c4a40;margin-top:3px}
+.sheet .r{background:var(--green);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1in;padding:.2in;text-align:center;
+  border-left:3px dashed var(--cream)}
+.sheet .r .d{font:400 30px/1 Anton,sans-serif}
+.sheet .r .t{font:700 15px/1.2 "Barlow Condensed"}
+.sheet .qr{background:#fff;padding:7px;border-radius:6px;width:1.32in}
+.sheet .qr svg{display:block;width:100%;height:auto}
+.sheet .r small{font:600 12px/1.25 Barlow}
+.note{color:#ddd;font-size:14px;margin-top:14px;text-align:center;max-width:7in}
+.note a{color:#9fe3b8}
+
+@media print{body{background:#fff}#card{padding:0;background:#fff}.note{display:none}.sheet{box-shadow:none}@page{size:7in 5in;margin:0}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none!important}.p,#ticket.in{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<section id="arena">
+  <div class="floor"></div>
+  <div class="beam b1"></div><div class="beam b2"></div>
+  <div class="stage">
+    <div id="start">
+      <div class="pre">A gift for JB, Luke and Taz</div>
+      <h1>Your seats<br>at the <span>Garden</span></h1>
+      <div class="vs"><b class="c">Celtics</b> vs <b class="k">Knicks</b></div>
+      <button id="tip">Tip it off</button>
+      <div class="hint">Sound on. The full announcer video is on its way.</div>
+    </div>
+    <div id="show" hidden>
+      <div id="pa"></div>
+      <div id="lineup"></div>
+      <div id="ticket">
+        <div class="main">
+          <div class="lab">Admit four</div>
+          <div class="big">Celtics vs Knicks</div>
+          <div class="row"><span>Wed, Jan 13, 2027</span><span>7:00 PM tip-off</span><span>TD Garden, Boston</span></div>
+          <div class="row" style="margin-top:10px;font-weight:500">JB · Luke · Taz · Mike</div>
+        </div>
+        <div class="stub">4<small>Seats together</small></div>
+      </div>
+      <div id="clock"></div>
+      <div class="from">With love, Mike</div>
+      <button id="again">Run the intro again</button>
+    </div>
+  </div>
+</section>
+
+<section id="card">
+  <div>
+    <div class="sheet">
+      <div class="l">
+        <div class="ad">Admit four · Gift tickets</div>
+        <h2>Garden<br>night <em>for four</em></h2>
+        <div class="teams"><b style="background:#007a33">Celtics</b> vs <b style="background:#1d5fbf;box-shadow:inset 0 -3px 0 #f26a1b">Knicks</b></div>
+        <svg class="shot" viewBox="0 0 400 110" aria-hidden="true">
+          <path d="M40 92 Q190 -40 330 48" fill="none" stroke="#007a33" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g transform="translate(40 88)"><circle r="17" fill="#e07a2e" stroke="#03170c" stroke-width="2.5"/><path d="M-17 0h34M0-17v34M-12-12q8 12 0 24M12-12q-8 12 0 24" fill="none" stroke="#03170c" stroke-width="2"/></g>
+          <rect x="356" y="8" width="5" height="96" fill="#03170c"/><rect x="340" y="24" width="8" height="40" fill="#fff" stroke="#03170c" stroke-width="2.5"/>
+          <ellipse cx="322" cy="52" rx="20" ry="5" fill="none" stroke="#e05a1b" stroke-width="3.5"/>
+          <path d="M303 53l6 22h26l6-22M311 54l8 21M333 54l-8 21M322 57v18" fill="none" stroke="#03170c" stroke-width="1.5"/>
+          <text x="130" y="100" font-family="Barlow Condensed" font-weight="700" font-size="15" fill="#03170c">Nothing but net.</text>
+        </svg>
+        <div class="names">
+          <div>Johnny Boy<small>JB · Team captain</small></div>
+          <div>Luke<small>Starting guard</small></div>
+          <div>Taz<small>Off the bench like a whirlwind</small></div>
+          <div>Mike<small>Sixth man · ticket guy</small></div>
+        </div>
+      </div>
+      <div class="r">
+        <div class="d">JAN 13<br>2027</div>
+        <div class="t">Wednesday · 7:00 PM<br>TD Garden, Boston</div>
+        <div class="qr" id="qr"><svg viewBox="0 0 35 35" shape-rendering="crispEdges"><path d="M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM17,1h1v1h-1zM19,1h1v1h-1zM24,1h1v1h-1zM27,1h1v1h-1zM28,1h1v1h-1zM29,1h1v1h-1zM30,1h1v1h-1zM31,1h1v1h-1zM32,1h1v1h-1zM33,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM27,2h1v1h-1zM33,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM12,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM27,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM24,4h1v1h-1zM27,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM33,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM20,5h1v1h-1zM27,5h1v1h-1zM29,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM33,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM16,6h1v1h-1zM19,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM27,6h1v1h-1zM33,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM11,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM1,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM22,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM33,9h1v1h-1zM1,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM6,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM1,11h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM19,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM32,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM17,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM32,12h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM17,13h1v1h-1zM20,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM33,13h1v1h-1zM1,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM28,14h1v1h-1zM1,15h1v1h-1zM2,15h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM19,15h1v1h-1zM21,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM10,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM32,17h1v1h-1zM1,18h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM5,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM19,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM32,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM18,20h1v1h-1zM19,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM1,21h1v1h-1zM2,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM16,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM33,21h1v1h-1zM1,22h1v1h-1zM5,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM17,22h1v1h-1zM20,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM3,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM14,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM32,24h1v1h-1zM1,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM7,25h1v1h-1zM10,25h1v1h-1zM13,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM25,26h1v1h-1zM29,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM1,27h1v1h-1zM2,27h1v1h-1zM3,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM19,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM1,28h1v1h-1zM7,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM29,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM1,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM33,29h1v1h-1zM1,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM7,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM15,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM25,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM31,30h1v1h-1zM1,31h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM7,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM1,32h1v1h-1zM7,32h1v1h-1zM10,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM24,32h1v1h-1zM1,33h1v1h-1zM2,33h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM9,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM22,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM30,33h1v1h-1zM33,33h1v1h-1z" fill="#03170c"/></svg></div>
+        <small>Scan for your pregame intro</small>
+      </div>
+    </div>
+    <p class="note">Printable card, 7 × 5 in. A print-ready PDF is in the project files. <a href="#">Back to the intro</a></p>
+  </div>
+</section>
+
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const players=[
+  {n:'Taz',num:7,role:'Off the bench like a whirlwind',call:'Off the bench... a whirlwind in sneakers... number seven... TAZ!'},
+  {n:'Luke',num:3,role:'Starting guard',call:'At guard... number three... LUKE!'},
+  {n:'JB',num:1,role:'JB · team captain',call:'And your captain... the one, the only... JOHNNY BOY!'},
+  {n:'Mike',num:6,role:'Sixth man · ticket guy',call:'And the sixth man... who brought the tickets... MIKE!'}
+];
+const TIP=Date.parse('2027-01-14T00:00:00Z'); // 7:00 PM EST, Jan 13 2027
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function jersey(p,i){
+  const g=i%2?'#0a8a3d':'#007a33';
+  return `<svg viewBox="0 0 200 230" aria-hidden="true">
+   <path d="M60 10 Q100 40 140 10 L176 22 L168 80 Q160 84 156 80 L156 220 L44 220 L44 80 Q40 84 32 80 L24 22 Z" fill="${g}" stroke="#f4ecd8" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M60 10 Q100 46 140 10" fill="none" stroke="#c9a24a" stroke-width="6"/>
+   <text x="100" y="92" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="24" fill="#f4ecd8" letter-spacing="2">${p.n.toUpperCase()}</text>
+   <text x="100" y="186" text-anchor="middle" font-family="Anton" font-size="96" fill="#f4ecd8" stroke="#03170c" stroke-width="3" paint-order="stroke">${p.num}</text>
+  </svg>`;
+}
+$('lineup').innerHTML=players.map((p,i)=>`<div class="p" id="p${i}">${jersey(p,i)}<h3>${p.n==='JB'?'Johnny Boy':p.n}</h3><small>${p.role}</small></div>`).join('');
+
+/* --- sound: synthesized, no files --- */
+let ac;
+function tone(f,d,t=0,type='sawtooth',v=.18){
+  if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,ac.currentTime+t);g.gain.linearRampToValueAtTime(v,ac.currentTime+t+.02);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05);
+}
+function horn(){tone(220,1.1,0,'sawtooth',.22);tone(277,1.1,0,'sawtooth',.16);tone(330,1.1,0,'square',.08)}
+function cheer(len=2.4){
+  if(!ac)return;const n=ac.sampleRate*len,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=1200;f.Q.value=.6;g.gain.value=.35;
+  s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start();
+}
+function say(t){return;
+  try{const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,', '));u.rate=.92;u.pitch=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,400):ms));
+function pa(t){const e=$('pa');e.textContent=t;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+
+let running=false;
+async function run(){
+  if(running)return;running=true;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume()}catch(e){ac=null}
+  $('start').hidden=true;$('show').hidden=false;$('arena').classList.add('go');
+  for(const id of['ticket','clock','again'])$(id).classList.remove('in');
+  players.forEach((_,i)=>$('p'+i).classList.remove('in'));
+  horn();
+  pa('Ladies and gentlemen...');say('Ladies and gentlemen');await wait(2200);
+  pa('Live from the Garden...');say('Live from the Garden');await wait(2200);
+  pa('Your starting lineup!');say('Your starting lineup!');cheer(1.6);await wait(2300);
+  for(let i=0;i<players.length;i++){
+    const p=players[i];pa(p.n==='JB'?'Johnny Boy!':p.n+'!');say(p.call);
+    $('p'+i).classList.add('in');cheer(1.4);burst(.6);await wait(i===3?3800:3200);
+  }
+  pa('Celtics vs Knicks. January 13.');say('Celtics versus Knicks. January thirteenth. You are going to the Garden.');horn();
+  $('ticket').classList.add('in');burst(1.6);cheer(3);await wait(1400);
+  $('clock').classList.add('in');$('again').classList.add('in');running=false;
+}
+$('tip').addEventListener('click',run);
+$('again').addEventListener('click',run);
+
+/* --- countdown --- */
+function tick(){
+  let s=Math.max(0,Math.floor((TIP-Date.now())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  const parts=TIP<=Date.now()?[['Game','on']]:[[d,'days'],[h,'hrs'],[m,'min'],[s,'sec']];
+  $('clock').innerHTML=parts.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+}
+tick();setInterval(tick,1000);
+
+/* --- confetti --- */
+const cv=$('confetti'),cx=cv.getContext('2d');let bits=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+function burst(k){
+  if(reduce)return;const cols=['#007a33','#f4ecd8','#c9a24a','#ffffff','#0a8a3d'];
+  for(let i=0;i<160*k;i++)bits.push({x:cv.width*(.2+Math.random()*.6),y:-20*devicePixelRatio-Math.random()*cv.height*.3,
+    vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:(6+Math.random()*8)*devicePixelRatio,c:cols[i%cols.length]});
+  if(!anim)loop();
+}
+let anim=0;
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(b=>b.y<cv.height+40);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy*devicePixelRatio;b.vy+=.03;b.r+=b.vr;
+    cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore()}
+  anim=bits.length?requestAnimationFrame(loop):0;
+}
+
+/* --- views --- */
+function route(){document.body.classList.toggle('card',location.hash==='#card')}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
