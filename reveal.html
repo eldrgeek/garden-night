@@ -58,7 +58,7 @@ h1 span{color:var(--green);-webkit-text-stroke:2px var(--cream)}
 .p svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .p h3{margin:6px 0 0;font:400 clamp(20px,3vw,30px)/1 Anton,sans-serif;text-transform:uppercase;color:var(--cream)}
 .p small{display:block;font:500 clamp(13px,1.8vw,16px)/1.25 "Barlow Condensed",sans-serif;color:var(--gold);margin-top:4px}
-@media(max-width:620px){#lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#lineup{gap:6px}.p small{display:none}.p h3{font-size:15px}#pa{font-size:34px;min-height:2.3em}.stage{padding:16px 10px 40px}#ticket{margin-top:18px}#clock div{min-width:62px;padding:6px 8px}}
 
 /* ticket */
 #ticket{display:none;margin:28px auto 0;max-width:760px;background:var(--cream);color:var(--deep);border-radius:14px;position:relative;
@@ -230,7 +230,7 @@ let running=false;
 async function run(){
   if(running)return;running=true;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume()}catch(e){ac=null}
-  $('start').hidden=true;$('show').hidden=false;$('arena').classList.add('go');
+  $('start').hidden=true;$('show').hidden=false;scrollTo(0,0);$('arena').classList.add('go');
   for(const id of['ticket','clock','again'])$(id).classList.remove('in');
   players.forEach((_,i)=>$('p'+i).classList.remove('in'));
   horn();
@@ -242,7 +242,7 @@ async function run(){
     $('p'+i).classList.add('in');cheer(1.4);burst(.6);await wait(i===3?3800:3200);
   }
   pa('Celtics vs Knicks. January 13.');say('Celtics versus Knicks. January thirteenth. You are going to the Garden.');horn();
-  $('ticket').classList.add('in');burst(1.6);cheer(3);await wait(1400);
+  $('ticket').classList.add('in');setTimeout(()=>$('ticket').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),300);burst(1.6);cheer(3);await wait(1400);
   $('clock').classList.add('in');$('again').classList.add('in');running=false;
 }
 $('tip').addEventListener('click',run);
